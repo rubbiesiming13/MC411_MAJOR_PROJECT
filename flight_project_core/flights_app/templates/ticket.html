@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card" style="padding:20px; border:2px dashed #003366;">
+    <h2>🎟 Flight Ticket</h2>
+
+    <p><strong>Ticket No:</strong> {{ booking.ticket_number }}</p>
+    <p><strong>Name:</strong> {{ booking.passenger_name }}</p>
+    <p><strong>Airline:</strong> {{ booking.airline }}</p>
+    <p><strong>Route:</strong> {{ booking.route }}</p>
+    <p><strong>Departure Date:</strong> {{ booking.departure_date }}</p>
+    <p><strong>Departure Time:</strong> {{ booking.departure_time }}</p>
+    <p><strong>Arrival Time:</strong> {{ booking.arrival_time }}</p>
+    <p><strong>Price:</strong> K{{ booking.price }}</p>
+
+    <hr>
+    <h3 style="color:green;">✅ Booking Confirmed</h3>
+</div>
+
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card">
+    <h2>📤 Upload Flight Data (CSV / Excel)</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <input type="file" name="file" required>
+        <button type="submit">Upload & Save</button>
+    </form>
+
+    <p style="color:green;">{{ message }}</p>
+</div>
+
+{% if preview %}
+<div class="card">
+    <h3>📊 Preview (First 5 Rows)</h3>
+
+    <table border="1">
+        <tr>
+            <th>Airline</th>
+            <th>Route</th>
+            <th>Departure</th>
+            <th>Booking</th>
+            <th>Price</th>
+        </tr>
+
+        {% for row in preview %}
+        <tr>
+            <td>{{ row.airline }}</td>
+            <td>{{ row.route }}</td>
+            <td>{{ row.departure_date }}</td>
+            <td>{{ row.booking_date }}</td>
+            <td>{{ row.price }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endif %}
+
+{% endblock %}

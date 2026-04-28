@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="dashboard-bg">
+
+<!-- ================= HEADER ================= -->
+<h2>✈ Flight Analytics Dashboard</h2>
+
+<div class="card" style="background:#003366; color:white; padding:20px;">
+    <h2>MC411 AIR SERVICE</h2>
+    <p>
+        Provides fast and reliable flight booking services with smart analytics.
+        Use predictions, route data, and reports to make better travel decisions.
+    </p>
+</div>
+
+<!-- ================= STATS ================= -->
+<div class="card">
+    <h3>📊 System Overview</h3>
+    <p><strong>Routes Available:</strong> {{ routes }}</p>
+</div>
+
+<!-- ================= BOOKING OVERVIEW ================= -->
+<div class="card">
+    <h3>🎟 Booking Overview</h3>
+
+    <p><strong>Total Bookings:</strong> {{ total_bookings }}</p>
+    <p><strong>Confirmed:</strong> {{ confirmed_bookings }}</p>
+    <p><strong>Cancelled:</strong> {{ cancelled_bookings }}</p>
+</div>
+
+<!-- ================= RECENT BOOKINGS ================= -->
+<div class="card">
+    <h3>🧾 Recent Bookings</h3>
+
+    <table border="1" style="width:100%; border-collapse:collapse;">
+        <tr style="background:#003366; color:white;">
+            <th>Passenger</th>
+            <th>Route</th>
+            <th>Airline</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Date</th>
+        
+        </tr>
+
+        {% for b in bookings %}
+        <tr>
+            <td>{{ b.passenger_name }}</td>
+            <td>{{ b.route }}</td>
+            <td>{{ b.airline }}</td>
+            <td>K{{ b.price }}</td>
+            <td>{{ b.status }}</td>
+            <td>{{ b.booking_date }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" style="text-align:center;">No bookings yet</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+ <div style="text-align:center; margin-top:15px;">
+        <img src="{% static 'images/plane.jpg' %}" alt="Plane Image" width="300">
+    </div>
+    
+
+<!-- ================= ROUTES ================= -->
+<div class="card">
+    <h3>✈ Airline Routes</h3>
+    <p>Main domestic routes operated by Air Niugini and PNG Air.</p>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px; margin-top:15px;">
+
+        <div style="padding:15px; border:1px solid #ddd; border-radius:10px;">
+            <h4>🛫 Air Niugini</h4>
+            <ul>
+                <li>Port Moresby → Lae</li>
+                <li>Port Moresby → Madang</li>
+                <li>Port Moresby → Mount Hagen</li>
+                <li>Port Moresby → Rabaul</li>
+                <li>Port Moresby → Wewak</li>
+            </ul>
+        </div>
+
+        <div style="padding:15px; border:1px solid #ddd; border-radius:10px;">
+            <h4>🛬 PNG Air</h4>
+            <ul>
+                <li>Port Moresby → Lae</li>
+                <li>Port Moresby → Madang</li>
+                <li>Port Moresby → Goroka</li>
+                <li>Lae → Wewak</li>
+                <li>Mount Hagen → Port Moresby</li>
+            </ul>
+        </div>
+
+    </div>
+</div>
+
+<!-- ================= ACTIONS ================= -->
+<div class="card">
+    <h3>🎯 Quick Actions</h3>
+
+    <a href="{% url 'book_flight' %}">
+        <button>✈ Book a Flight</button>
+    </a>
+
+    <a href="{% url 'view_bookings' %}">
+        <button>🎟 View Bookings</button>
+    </a>
+<a href="{% url 'export_pdf' %}">
+    <button>📄 Download PDF</button>
+</a>
+
+<a href="{% url 'export_excel' %}">
+    <button>📊 Download Excel</button>
+</a>
+<!-- ================= CHART ================= -->
+<div class="card">
+    <h3>📈 Flight Price Trends</h3>
+    <canvas id="priceChart"></canvas>
+</div>
+
+</div>
+
+<!-- ================= STYLES ================= -->
+<style>
+.dashboard-bg {
+    background-image: url("{% static 'images/plane.jpg' %}");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    padding: 30px;
+    border-radius: 10px;
+    min-height: 100vh;
+}
+
+.dashboard-bg::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    z-index: -1;
+}
+
+.card {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: white;
+    border-radius: 10px;
+}
+</style>
+
+<!-- ================= CHART SCRIPT ================= -->
+<script>
+var labels = JSON.parse('{{ labels|default:"[]"|escapejs }}');
+var prices = JSON.parse('{{ prices|default:"[]"|escapejs }}');
+
+var ctx = document.getElementById('priceChart').getContext('2d');
+
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'Flight Prices',
+            data: prices,
+            borderColor: '#003366',
+            fill: false
+        }]
+    }
+});
+</script>
+
+{% endblock %}

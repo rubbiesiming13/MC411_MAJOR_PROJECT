@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card">
+    <h2>Reports</h2>
+</div>
+
+<div class="card">
+<table>
+<tr>
+    <th>Route</th>
+    <th>Departure</th>
+    <th>Booking</th>
+    <th>Price</th>
+</tr>
+
+{% for d in data %}
+<tr>
+    <td>{{ d.route }}</td>
+    <td>{{ d.departure_date }}</td>
+    <td>{{ d.booking_date }}</td>
+    <td>{{ d.price }}</td>
+</tr>
+{% endfor %}
+
+</table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,9 @@
+.dashboard-bg {
+    background-image: url("{% static 'images/plane.jpg' %}");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    padding: 30px;
+    min-height: 100vh;
+}

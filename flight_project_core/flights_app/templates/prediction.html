@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+
+
+<div class="card">
+    <h2>✈ Predict Best Booking Price</h2>
+    
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Airline</label>
+        <select name="airline" required>
+            {% for a in airlines %}
+                <option value="{{ a }}">{{ a }}</option>
+            {% empty %}
+                <option disabled>No airlines found</option>
+            {% endfor %}
+        </select>
+
+        <label>Route</label>
+        <select name="route" required>
+            {% for r in routes %}
+                <option value="{{ r }}">{{ r }}</option>
+            {% empty %}
+                <option disabled>No routes found</option>
+            {% endfor %}
+        </select>
+
+        <label>Departure Date</label>
+        <input type="date" name="departure_date" required>
+
+        <label>Booking Date</label>
+        <input type="date" name="booking_date" required>
+
+        <button type="submit">Predict Price</button>
+    </form>
+</div>
+
+{% if result %}
+<div class="card">
+    <h3>📊 Prediction Result</h3>
+
+    <p><b>Airline:</b> {{ result.airline }}</p>
+    <p><b>Route:</b> {{ result.route }}</p>
+    <p><b>Days Before Departure:</b> {{ result.days }}</p>
+
+    <h2>💰 Predicted Price: PGK {{ result.price }}</h2>
+
+    <p><b>Insight:</b> {{ result.insight }}</p>
+</div>
+{% endif %}
+
+{% endblock %}

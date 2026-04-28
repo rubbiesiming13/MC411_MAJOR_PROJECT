@@ -1,0 +1,122 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Login</title>
+
+<style>
+   
+    body {
+        font-family: Arial, sans-serif;
+        height: 100vh;
+        margin: 0;
+
+        /* 🌄 Background image */
+        background: url("{% static 'images/plane2.jpg' %}") no-repeat center center/cover;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* 🔥 Dark overlay */
+    body::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 0;
+    }
+
+    .card {
+        position: relative;
+        z-index: 1;
+
+        background: rgba(255, 255, 255, 0.95);
+        padding: 30px;
+        border-radius: 12px;
+        width: 320px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        text-align: center;
+    }
+
+    h2 {
+        margin-bottom: 20px;
+        color: #003366;
+    }
+
+    input {
+        width: 90%;
+        padding: 10px;
+        margin: 10px 0;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+    }
+
+    input:focus {
+        border-color: #0059b3;
+        outline: none;
+    }
+
+    button {
+        width: 100%;
+        padding: 10px;
+        background: #003366;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #0059b3;
+    }
+
+    .error {
+        color: red;
+        margin-top: 10px;
+    }
+
+    a {
+        display: block;
+        margin-top: 15px;
+        color: #0059b3;
+        text-decoration: none;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+    <h2>✈️ Flight Login</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="username" placeholder="Username" required>
+    <input type="password" name="password" placeholder="Password" required>
+
+    <button type="submit">Login</button>
+</form>
+
+{% if error %}
+    <p class="error">{{ error }}</p>
+{% endif %}
+
+<a href="{% url 'signup' %}">Create an account</a>
+
+</div>
+
+</body>
+</html>

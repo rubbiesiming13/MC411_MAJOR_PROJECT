@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en-PG">
+<head>
+    <meta charset="UTF-8">
+    <title>Air Niugini Flight AI System</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #f5f7fb;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 220px;
+            height: 100vh;
+            background: #003366;
+            position: fixed;
+            padding-top: 20px;
+            color: white;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 12px;
+            text-decoration: none;
+        }
+
+        .sidebar a:hover {
+            background: #0055a5;
+        }
+
+        /* MAIN */
+        .main {
+            margin-left: 220px;
+            padding: 20px;
+        }
+
+        /* CARDS */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #003366;
+            color: white;
+            padding: 10px;
+        }
+
+        td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+        }
+
+        button {
+            background: #003366;
+            color: white;
+            border: none;
+        }
+
+        button:hover {
+            background: #0055a5;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>✈ Air Niugini AI</h2>
+    <a href="/">Dashboard</a>
+    <a href="/upload/">Upload Data</a>
+    <a href="/predict/">Predict</a>
+    <a href="/reports/">Reports</a>
+    <a href="/login/">Login</a>
+    <a href="/logout/">Logout</a>
+</div>
+
+<div class="main">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>
